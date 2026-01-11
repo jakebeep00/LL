@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAM 프로젝트 - 면접 설명 자료</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            page-break-after: always;
+        }
+
+        .slide-content {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .title-slide h1 {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.8em;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .title-slide .meta {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Content Slides */
+        .content-slide {
+            background: white;
+        }
+
+        .slide-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+        }
+
+        /* Process Steps */
+        .process-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .process-step {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 6px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .process-step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 800;
+        }
+
+        .step-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .step-content {
+            font-size: 1.3em;
+            line-height: 1.9;
+            color: #34495e;
+            padding-left: 75px;
+        }
+
+        .step-content strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        /* Workflow Diagram */
+        .workflow {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 40px;
+            font-size: 1.2em;
+            line-height: 2;
+        }
+
+        .workflow-step {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .workflow-arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .workflow-phase {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .workflow-detail {
+            color: #555;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .workflow-result {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        /* Image Container */
+        .image-container {
+            margin: 30px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .image-caption {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        /* Key Points */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: #667eea;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            color: #555;
+            font-weight: 600;
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide title-slide">
+        <div class="slide-content">
+            <h1>🤖 LiDAR 기반 SLAM<br>자율주행 시스템 구축</h1>
+            <p class="subtitle">제3회 국제대학생 EV 자율주행 경진대회 우수상</p>
+            <p class="meta">TurtleBot3 + ROS 2 Humble + Cartographer + Navigation2</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: 전체 워크플로우 -->
+    <div class="slide content-slide">
+        <div class="slide-content">
+            <h2 class="slide-title">📋 전체 워크플로우</h2>
+            
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div style="font-size: 1.3em; font-weight: 700; color: #2c3e50; margin-bottom: 10px;">
+                        경기장 환경 (미로형, 60m × 40m)
+                    </div>
+                    <div style="color: #666; padding-left: 20px;">
+                        • 반복 구조의 미로<br>
+                        • 좁은 통로 (최소 60cm)<br>
+                        • 급회전 구간 다수
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="workflow-phase">[Phase 1] 사전 맵핑</div>
+                    <div class="workflow-detail">
+                        → <strong>본인:</strong> Teleop 수동 조종 + 환경 구조 분석<br>
+                        → <strong>Cartographer:</strong> 실시간 SLAM 수행<br>
+                        → <strong>결과:</strong> .pgm 맵 파일 생성
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">↓</div>
+
+                <div class="workflow-step" style="background: #fff3cd; border-left-color: #ffc107;">
+                    <div class="workflow-phase" style="color: #856404;">[Phase 2] 문제 발견 및 해결</div>
+                    <div class="workflow-detail" style="color: #856404;">
+                        → <strong>문제:</strong> 회전 시 벽 왜곡 + 위치 드리프트 (0.8m)<br>
+                        → <strong>본인:</strong> 파라미터 튜닝 (odometry_sampling_ratio 0.5)<br>
+                        → <strong>본인:</strong> Loop Closure 유도 전략 (출발점 복귀 경로)<br>
+                        → <strong>결과:</strong> 드리프트 0.8m → 0.15m (81% 개선)
+                    </div>
+                </div>
+
+                <div class="workflow-arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="workflow-phase">[Phase 3] 자율주행 통합 및 검증</div>
+                    <div class="workflow-detail">
+                        → <strong>팀원 A (Planning):</strong> 맵 기반 경로 계획 (Dijkstra)<br>
+                        → <strong>팀원 B (Control):</strong> DWA 기반 실시간 장애물 회피<br>
+                        → <strong>본인 (SLAM):</strong> 실시간 Localization 품질 모니터링
+                    </div>
+                </div>
+
+                <div class="workflow-arrow" style="color: #28a745;">↓</div>
+
+                <div class="workflow-step workflow-result">
+                    <div class="workflow-phase" style="color: #155724; font-size: 1.5em;">
+                        ✓ 완주 성공 + 우수상 수상
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: 3단계 프로세스 - 1단계 -->
+    <div class="slide content-slide">
+        <div class="slide-content">
+            <h2 class="slide-title">1️⃣ 알고리즘 선택</h2>
+            
+            <div class="process-step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">환경 분석</div>
+                </div>
+                <div class="step-content">
+                    첫날 경기장 환경을 분석한 결과,<br>
+                    <strong>미로형 구조에 회전이 많고 막다른 길이 있어서</strong><br>
+                    <strong>누적 오차 보정이 필수적</strong>이라고 판단했습니다.
+                </div>
+            </div>
+
+            <div class="key-points">
+                <div class="key-point">
+                    ❌ Filter-based SLAM<br>
+                    오차 발생 시 수정 불가능
+                </div>
+                <div class="key-point">
+                    ✅ Cartographer (Graph-based)<br>
+                    과거 경로 전체를 소급 보정
+                </div>
+                <div class="key-point">
+                    📦 Submap 방식<br>
+                    Raspberry Pi에서도 실시간 처리
+                </div>
+                <div class="key-point">
+                    🎯 점유 격자 맵<br>
+                    동적 장애물 확률적 필터링
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>핵심 선택 이유:</strong><br>
+                Cartographer는 <strong>Submap 방식</strong>으로 큰 맵을 작은 조각으로 나눠 처리하기 때문에<br>
+                TurtleBot3의 Raspberry Pi에서도 실시간 처리가 가능했고,<br>
+                점유 격자 맵 방식이라 <strong>사람 같은 동적 장애물을 확률로 표현</strong>해서<br>
+                자연스럽게 필터링할 수 있었습니다.
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: 3단계 프로세스 - 2단계 -->
+    <div class="slide content-slide">
+        <div class="slide-content">
+            <h2 class="slide-title">2️⃣ 전략적 맵핑</h2>
+            
+            <div class="process-step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title">문제 발견</div>
+                </div>
+                <div class="step-content">
+                    Cartographer 기본 설정으로 첫 맵핑을 했는데,<br>
+                    <strong>회전 구간에서 벽이 왜곡되고</strong><br>
+                    <strong>위치 드리프트가 발생</strong>했습니다.
+                </div>
+            </div>
+
+            <div class="image-container">
+                <img src="https://github.com/user-attachments/assets/29501513-4755-4dbf-ac42-153a6a6ea054" alt="SLAM 맵핑 결과">
+                <div class="image-caption">RViz에서 확인한 Cartographer SLAM 맵핑 결과</div>
+            </div>
+
+            <div class="process-step" style="border-left-color: #28a745;">
+                <div class="step-header">
+                    <div class="step-number" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">✓</div>
+                    <div class="step-title">해결 방법</div>
+                </div>
+                <div class="step-content">
+                    이를 해결하기 위해 <strong>파라미터를 튜닝</strong>했습니다.<br>
+                    특히 <strong>odometry_sampling_ratio를 0.5로 낮춰서</strong><br>
+                    오도메트리 의존도를 줄였고,<br><br>
+                    
+                    <strong>출발점으로 돌아가는 경로를 추가</strong>해<br>
+                    <strong>Loop Closure를 의도적으로 발생</strong>시켜<br>
+                    전역 최적화를 통해 <strong>드리프트를 81% 개선</strong>했습니다.
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-value">0.8m</span>
+                    <span class="stat-label">초기 드리프트</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">→</span>
+                    <span class="stat-label">개선</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">0.15m</span>
+                    <span class="stat-label">최종 드리프트 (81%↓)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: 3단계 프로세스 - 3단계 -->
+    <div class="slide content-slide">
+        <div class="slide-content">
+            <h2 class="slide-title">3️⃣ 자율주행 통합</h2>
+            
+            <div class="process-step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title">팀 협업</div>
+                </div>
+                <div class="step-content">
+                    완성된 맵을 바탕으로<br>
+                    <strong>경로 계획 파트</strong>에서 <strong>Dijkstra 알고리즘</strong>으로 최단 경로를 계획했고,<br>
+                    <strong>제어 파트</strong>에서 <strong>DWA</strong>로 실시간 장애물 회피하며<br>
+                    목표 지점까지 <strong>완주에 성공</strong>했습니다.
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 40px; border-radius: 12px; margin-top: 30px;">
+                <h3 style="font-size: 1.8em; margin-bottom: 30px; color: #2c3e50;">전체 시스템 구성</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+                    <div style="background: white; padding: 25px; border-radius: 10px; border: 3px solid #667eea;">
+                        <div style="font-size: 1.5em; font-weight: 700; color: #667eea; margin-bottom: 15px;">
+                            1️⃣ SLAM 파트 (본인)
+                        </div>
+                        <div style="font-size: 1.1em; line-height: 1.8; color: #555;">
+                            • Cartographer SLAM<br>
+                            • 맵 생성 (.pgm)<br>
+                            • 실시간 Localization<br>
+                            • 품질 모니터링
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 25px; border-radius: 10px; border: 3px solid #28a745;">
+                        <div style="font-size: 1.5em; font-weight: 700; color: #28a745; margin-bottom: 15px;">
+                            2️⃣ 경로 계획 파트
+                        </div>
+                        <div style="font-size: 1.1em; line-height: 1.8; color: #555;">
+                            • 맵 기반 Planning<br>
+                            • Dijkstra 알고리즘<br>
+                            • 최단 경로 생성<br>
+                            • Goal 설정
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 25px; border-radius: 10px; border: 3px solid #ffc107;">
+                        <div style="font-size: 1.5em; font-weight: 700; color: #f57c00; margin-bottom: 15px;">
+                            3️⃣ 제어 파트
+                        </div>
+                        <div style="font-size: 1.1em; line-height: 1.8; color: #555;">
+                            • DWA Controller<br>
+                            • 실시간 장애물 회피<br>
+                            • 속도/조향 제어<br>
+                            • 모터 구동
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats" style="margin-top: 40px;">
+                <div class="stat-card">
+                    <span class="stat-value">95%</span>
+                    <span class="stat-label">맵핑 정확도</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">완주 성공률</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">🏆</span>
+                    <span class="stat-label">우수상 수상</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: 핵심 요약 -->
+    <div class="slide title-slide">
+        <div class="slide-content">
+            <h2 style="font-size: 2.5em; margin-bottom: 40px;">💡 핵심 요약</h2>
+            
+            <div style="background: rgba(255,255,255,0.15); padding: 40px; border-radius: 12px; font-size: 1.4em; line-height: 2; text-align: left;">
+                <p style="margin-bottom: 25px;">
+                    <strong style="font-size: 1.3em;">1. 환경 분석 기반 알고리즘 선택</strong><br>
+                    미로형 구조 → Graph-based SLAM (Cartographer) 선택
+                </p>
+                
+                <p style="margin-bottom: 25px;">
+                    <strong style="font-size: 1.3em;">2. 체계적 문제 해결</strong><br>
+                    파라미터 튜닝 + Loop Closure 전략 → 81% 드리프트 개선
+                </p>
+                
+                <p>
+                    <strong style="font-size: 1.3em;">3. 팀 협업 및 시스템 통합</strong><br>
+                    SLAM → Planning → Control 전체 파이프라인 구축
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
